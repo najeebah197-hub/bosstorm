@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ms" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bosstorm</title>
+<link rel="icon" href="img/boss_idle.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&amp;family=Lilita+One&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&amp;family=Lilita+One&amp;display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand display" data-i="title"></div>
+  <div class="tools">
+    <button class="ghost" id="btnSnd" aria-label="Sound">🔇</button>
+    <div class="langs" id="langs">
+      <button data-lang="ms">BM</button><button data-lang="en">EN</button><button data-lang="ar">عربي</button>
+    </div>
+    <button class="ghost hidden" id="btnLeave" data-i="logout"></button>
+    <button class="ghost hidden" id="btnResult">🏆 <span data-i="results"></span></button>
+    <button class="ghost" id="btnTeacher">🎓 <span data-i="teacher"></span></button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <div class="main">
+
+      <section id="vLogin" class="card login hidden">
+        <h1 class="display" data-i="title"></h1>
+        <div class="small" data-i="subtitle"></div>
+        <input id="inName" class="field" maxlength="16" data-ph="nicknamePh" autocomplete="off" dir="auto">
+        <div class="genders">
+          <button class="gbtn" data-g="L">👦 <span data-i="boy"></span></button>
+          <button class="gbtn" data-g="P">🧕 <span data-i="girl"></span></button>
+        </div>
+        <div class="small" style="margin-top:8px" data-i="pickHero"></div>
+        <div class="heroes4" id="heroPick"></div>
+        <div class="err" id="loginErr"></div>
+        <button class="btn block huge" id="btnJoin">⚔️ <span data-i="join"></span></button>
+      </section>
+
+      <section id="arena" class="arena hidden">
+        <div class="hud">
+          <div class="tk">
+            <div class="tkS">
+              <div class="tkN"><div class="port hidden" id="plPort"></div><span id="pName" dir="auto"></span></div>
+              <div class="hp pl seg3" id="plBar"><div class="fill g" id="plFill"></div><div class="txt"><span id="plTxt"></span></div></div>
+            </div>
+            <div class="tkM"><div class="badge" id="timer"><b class="display" id="timeNum">--:--</b><span data-i="time"></span></div></div>
+            <div class="tkS tkR">
+              <div class="tkN"><div class="port" id="bossPort"></div><span class="display" id="bossName" dir="auto"></span></div>
+              <div class="hp"><div class="gbar" id="hpGhost"></div><div class="fill g" id="hpFill"></div><div class="txt"><span id="hpTxt"></span></div></div>
+            </div>
+          </div>
+          <div class="hudrow"><div class="badge" id="combo"><b class="display" id="comboNum">x0</b><span data-i="combo"></span></div></div>
+        </div>
+        <div class="hits hidden" id="hits"></div>
+        <div class="banner" id="banner"></div>
+        <div id="heroes"></div>
+        <div class="fighter" id="bossF">
+          <div class="shadow"></div>
+          <div class="body"></div>
+        </div>
+        <div id="fxLayer"></div>
+        <div class="rageTag hidden" id="rageTag" data-i="bossRage"></div>
+        <div class="hidden" id="screenStart">
+          <div class="scrN" id="scrCount"></div>
+          <div class="row">
+            <select class="in durSel" id="durScreen"></select>
+            <button class="btn ok huge" id="btnScreenStart"></button>
+          </div>
+          <div class="pinRow hidden" id="scrPinRow"><input class="in" id="scrPin" type="password" inputmode="numeric" autocomplete="off" data-ph="scrPin"></div>
+          <div class="err" id="scrErr"></div>
+        </div>
+      </section>
+
+      <section id="vLobby" class="card lobby hidden">
+        <h2 class="display" id="lobbyHello" dir="auto" style="margin:0"></h2>
+        <div id="renameBox" style="margin:6px 0">
+          <button class="ghost" id="btnRename" data-i="rename"></button>
+          <span id="renameForm" class="hidden"><input id="inRename" maxlength="16" autocomplete="off" style="padding:7px 10px;border-radius:10px;border:2px solid var(--line);font-weight:700;width:150px"> <button class="btn" id="btnSaveName" data-i="saveName" style="padding:7px 12px;font-size:13px"></button></span>
+          <div class="small" id="renameErr" style="color:#ff8a8a"></div>
+        </div>
+        <div id="lobbyWait" data-i="waiting"></div>
+        <div class="count display" id="lobbyCount">0</div>
+        <div class="big" data-i="joined"></div>
+        <div class="small" id="lobbyGender"></div>
+        <div class="chips" id="lobbyNames"></div>
+</section>
+
+      <section id="vPlay" class="hidden">
+        <div class="mystats">
+          <div><b class="hearts" id="mLives">❤❤❤</b><span data-i="lives"></span></div>
+          <div><b id="mScore">0</b><span data-i="score"></span></div>
+          <div><b id="mRank">-</b><span data-i="rank"></span></div>
+          <div><b id="mCorrect">0</b><span data-i="right"></span></div>
+          <div><b id="mWrong">0</b><span data-i="wrongs"></span></div>
+        </div>
+        <div id="qBox" class="hidden">
+          <div class="qhead"><span id="qNo"></span><span id="qSec"></span><span id="myAcc"></span></div>
+          <div class="qtimer"><i id="qBar"></i></div>
+          <div class="qtext" id="qText" dir="auto"></div>
+          <div class="opts" id="opts"></div>
+          <div class="fb" id="fb"></div>
+        </div>
+        <div class="loading hidden" id="qLoading"></div>
+        <div class="outbox hidden" id="outBox"><div class="big">💫 <span data-i="outTitle"></span></div><div data-i="outSub"></div></div>
+      </section>
+    </div>
+
+    <aside id="side" class="side hidden">
+      <div class="card" id="qrCard">
+        <h3 data-i="scanToJoin"></h3>
+        <div class="qrbox" id="qrScreen"></div>
+        <div class="url" id="joinUrl" dir="ltr"></div>
+        <div class="count display" id="sCount">0</div>
+        <div class="big" data-i="joined"></div>
+      </div>
+      <div class="card" id="lbBox"><h3>🏆 <span data-i="leaderboard"></span></h3><ol class="lb" id="lb"></ol></div>
+    </aside>
+  </div>
+</div>
+
+<div id="vEnd" class="overlay hidden">
+  <canvas id="confetti"></canvas>
+  <div class="endbox">
+    <div class="endtitle display" id="endTitle"></div>
+    <div id="endSub" class="big"></div>
+    <div class="meres hidden" id="endMe"></div>
+    <div class="stats">
+      <div class="stat"><span data-i="timeTaken"></span><b id="wTime" dir="ltr"></b></div>
+      <div class="stat"><span data-i="totalCorrect"></span><b id="wCorrect"></b></div>
+      <div class="stat"><span data-i="maxCombo"></span><b id="wCombo" dir="ltr"></b></div>
+      <div class="stat"><span data-i="finalBlow"></span><b id="wFinal" dir="auto"></b></div>
+    </div>
+    <div class="podium" id="podium"></div>
+    <div class="card" style="text-align:start">
+      <b>📋 <span data-i="allScores"></span></b>
+      <table class="board" id="board"></table>
+    </div>
+    <p class="small" data-i="waitNext"></p>
+    <div class="row" style="justify-content:center"><button class="btn ok hidden" id="endAgain"></button><button class="btn sec" id="endClose" data-i="tClose"></button></div>
+  </div>
+</div>
+
+<div id="vTeacher" class="overlay hidden">
+  <div class="modal">
+    <div class="mhead"><h2>🎓 <span data-i="tPanel"></span></h2><button class="ghost" id="tClose">✕ <span data-i="tClose"></span></button></div>
+
+    <div id="tLoginBox" style="max-width:320px;margin:20px auto;text-align:center">
+      <label class="f" data-i="tPin"></label>
+      <input type="password" id="inPin" class="field" inputmode="numeric" autocomplete="off">
+      <div class="err" id="pinErr"></div>
+      <button class="btn block" id="btnPin" data-i="tEnter"></button>
+    </div>
+
+    <div id="tBox" class="hidden">
+      <div class="tabs" id="tabs">
+        <button data-tab="game" class="on" data-i="tGame"></button>
+        <button data-tab="questions" data-i="tQBank"></button>
+        <button data-tab="players" data-i="tPlayers"></button>
+        <button data-tab="settings" data-i="tSettings"></button>
+      </div>
+
+      <div class="tab" id="tab-game">
+        <div class="lobbygrid">
+          <div>
+            <div class="qrbox" id="qrTeacher"></div>
+            <div class="url" id="tJoinUrl" dir="ltr" style="max-width:240px"></div>
+          </div>
+          <div>
+            <div class="count display" id="tCount">0</div>
+            <div class="big" data-i="joined"></div>
+            <div class="small" id="tGender"></div>
+            <label class="f" data-i="tDuration"></label>
+            <select class="in durSel" id="durTeacher"></select>
+            <input class="in hidden" type="number" min="1" max="180" id="durCustom" data-ph="minutes" style="margin-top:6px">
+            <div class="row" style="justify-content:center">
+              <button class="btn ok huge" id="tStart"></button>
+              <button class="btn danger hidden" id="tStop" data-i="tStop"></button>
+            </div>
+          </div>
+        </div>
+        <div class="statusbox" id="tStatus"></div>
+        <div class="row">
+          <button class="btn sec" id="dlXlsx">⬇ <span data-i="dlXlsx"></span></button>
+          <button class="btn sec" id="dlCsv">⬇ <span data-i="dlCsv"></span></button>
+          <button class="btn sec" id="dlAll">⬇ <span data-i="dlAll"></span></button>
+        </div>
+        <div class="row">
+          <a class="btn sec" id="tScreen" target="_blank" rel="noopener">📺 <span data-i="tScreen"></span></a>
+          <a class="btn sec" id="tSheet" target="_blank" rel="noopener">📊 <span data-i="tOpenSheet"></span></a>
+          <button class="btn sec" id="tSync">💾 <span data-i="tSync"></span></button>
+          <button class="btn danger" id="tNew" data-i="tNewSession"></button>
+        </div>
+      </div>
+
+      <div class="tab hidden" id="tab-questions">
+        <div class="drop">
+          <b data-i="impTitle"></b>
+          <div class="small" data-i="impHelp"></div>
+          <input type="file" id="qFile" class="in" accept=".xlsx,.xls,.csv,.docx,.pdf,.txt" style="margin-top:8px">
+          <div class="row" style="justify-content:center">
+            <button class="btn sec mini" id="tplXlsx">⬇ <span data-i="tpl"></span></button>
+          </div>
+          <div id="impMsg" class="err"></div>
+        </div>
+        <p class="small" data-i="tQHelp"></p>
+        <textarea class="in" id="sQ" dir="auto" spellcheck="false"></textarea>
+        <div class="row">
+          <button class="btn" id="tQReplace" data-i="tReplace"></button>
+          <button class="btn sec" id="tQAppend" data-i="tAppend"></button>
+          <span class="small" id="tQCount"></span>
+        </div>
+      </div>
+
+      <div class="tab hidden" id="tab-players">
+        <table class="board" id="tPlayers"></table>
+      </div>
+
+      <div class="tab hidden" id="tab-settings">
+        <label class="f" data-i="tHp"></label><input class="in" type="number" min="1" id="sHp">
+        <label class="f" data-i="tDmg"></label><input class="in" type="number" min="1" id="sDmg">
+        <label class="f" data-i="tBossName"></label><input class="in" maxlength="40" id="sBoss" dir="auto">
+        <label class="f" data-i="tLang"></label>
+        <select class="in" id="sLang"><option value="ms">Bahasa Melayu</option><option value="en">English</option><option value="ar">العربية</option></select>
+        <label class="f" data-i="tJoinUrl"></label><input class="in" id="sUrl" dir="ltr" placeholder="https://script.google.com/macros/s/…/exec">
+        <label class="f" data-i="tNewPin"></label><input class="in" type="password" maxlength="12" id="sPin" autocomplete="new-password">
+        <div class="row"><button class="btn" id="tSaveSet" data-i="tSave"></button></div>
+        <p class="small" data-i="tHpNote"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
